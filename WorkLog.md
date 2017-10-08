@@ -6,7 +6,7 @@
 
 Now proxy working!
 
-![Proxy](wiki/images/proxy.png)
+![Proxy](https://github.com/naoto-ogawa/h-xproto-mysql/wiki/images/proxy.png)
 
 Need to refactor code.
 
