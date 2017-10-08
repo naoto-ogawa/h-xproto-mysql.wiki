@@ -2,6 +2,14 @@
 
 #### 2017-10-08 (Sun)
 
+##### Proxy ScreenShot
+
+Now proxy working!
+
+![Proxy](wiki/images/proxy.png)
+
+Need to refactor code.
+
 ##### Basic Pitfall
 
 I've fallen into an error as follows:
