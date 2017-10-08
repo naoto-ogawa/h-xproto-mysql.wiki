@@ -2,6 +2,34 @@
 
 #### 2017-10-08 (Sun)
 
+##### Basic Pitfall
+
+I've fallen into an error as follows:
+```haskell
+*** Exception: src/PPrint01.hs:(89,1)-(98,131): Non-exhaustive patterns in function myFunc
+```
+Haskell is a strongly typed language, so I never thought I got such an error. I was wondering hours. The reason is very simple. I just forgot handling empty list.
+
+```haskell
+buzz :: [Char] -> Bool
+buzz (x:xs) = x == 'a'
+
+ > buzz "ab"
+True
+ > buzz "xb"
+False
+ > buzz ""
+*** Exception: src/PPrint01.hs:113:1-22: Non-exhaustive patterns in function buzz
+```
+Need to add.
+```haskell
+buzz [] = False
+```
+I am still a beginner. 😢 
+
+
+##### Message Record Formatting
+
 I'm working on a proxy facility for the library and trying to implement logging for messages. I use [Text.Pretty.Simple](https://hackage.haskell.org/package/pretty-simple-2.0.0.0/docs/Text-Pretty-Simple.html) package, which is fine. But the output of a message is a little bit noisy, because Nothing fields are displayed. For example  
 ```haskell
 Right
