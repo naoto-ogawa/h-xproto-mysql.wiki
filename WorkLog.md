@@ -4,7 +4,7 @@
 
 ##### Proxy ScreenShot
 
-Now proxy working!
+Now proxy working! 🎉 
 
 ![Proxy](https://github.com/naoto-ogawa/h-xproto-mysql/wiki/images/proxy.png)
 
