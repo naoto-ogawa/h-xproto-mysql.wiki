@@ -37,3 +37,6 @@ Right
 ```
 You notice the Scalar record above has only a boolean value (##), but other values (*) are printed. So I am trying to remove Nothing values.
 
+#### 2017-10-07 (Sat)
+
+Writing client library for a database requires much knowledge, not only MySQL but also other areas. I noticed that I don't know network programing well. So now I am reading [TCP/IP Sockets in C: Practical Guide for Programmers (The Practical Guides) ](https://www.amazon.com/dp/B0028QGNB4/) (Yes I am reading the Japanese translated Version. 😀 ). Though the book published about 15 years ago, it's not outdated. I haven't finished yet, but I think it explains TCP/IP programming short and concise.
