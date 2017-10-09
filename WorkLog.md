@@ -1,6 +1,104 @@
 
+#### 2017-10-   (   )
 
-#### 2017-10-08 (Sun)
+Learning parser. I am reading ExprParser.java. 
+[This page](https://jakewheat.github.io/intro_to_parsing/#_overview) is useful
+
+Hare are methods to generate Expr.
+
+parse
+orExpr              parseLeftAssocBinaryOpExpr   OR OROR
+andExpr             parseLeftAssocBinaryOpExpr   AND ANDAND
+ilriExpr                                         IS, IN, LIKE, BETWEEN, REGEXP, NOT
+compExpr            parseLeftAssocBinaryOpExpr   GE, GT, LE, LT, EQ, NE
+bitExpr             parseLeftAssocBinaryOpExpr   BITAND, BITOR, BITXOR
+shiftExpr           parseLeftAssocBinaryOpExpr   LSHIFT, RSHIFT 
+addSubExpr          parseLeftAssocBinaryOpExpr   PLUS, MINUS 
+mulDivExpr          parseLeftAssocBinaryOpExpr   STAR, SLASH, MOD
+addSubIntervalExpr                               PLUS MINUS INTERVAL
+atomicExpr                                       EROTEME , COLON , LPAREN , LCURLY , LSQBRACKET , CAST , PLUS , MINUS , NOT , NEG , BANG , LSTRING , NULL , LNUM_INT , LNUM_DOUBLE , TRUE , FALSE , DOLLAR , STAR , IDENT
+parenExprList      (  , .. , .. )                used by IN, FUNCTION_CALL
+
+parseLeftAssocBinaryOpExpr
+  l = innerParse
+    while (check BinaryOperator)
+    r = inserParse
+    l = BO l r
+
+ex:
+
+1 + 2 + 3     ->    + (+ 1 2) 3
+1 + 2 + 3 + 4 -> + (+ (+ 1 2) 3) 4
+
+An experimental Code
+
+```Java
+package com.company;
+
+import com.mysql.cj.xdevapi.ExprParser;
+
+public class MyParser01 {
+
+    public static void main(String[] args){
+        System.out.println(new ExprParser(expr06).parse());
+    }
+
+    static String expr01 = "1 + 10 ";
+    static String expr02 = "CASE WHEN 1>0 THEN 'true' ELSE 'false' END";// com.mysql.cj.core.exceptions.WrongArgumentException: Only 1 tokens consumed, out of 10
+    static String expr03 = "max (capital)";
+    static String expr04 = "max (distinct capital)"; // com.mysql.cj.core.exceptions.WrongArgumentException: Expected token type RPAREN at token pos 3
+    static String expr05 = "1 + 2 + 3";
+    static String expr06 = "1 + 2 + 3 + 4";
+
+}
+```
+
+```sh
+type: OPERATOR
+operator {
+  name: "+"
+  param {
+    type: OPERATOR
+    operator {
+      name: "+"
+      param {
+        type: OPERATOR
+        operator {
+          name: "+"
+          param {
+            type: LITERAL
+            literal {
+              type: V_SINT
+              v_signed_int: 1
+            }
+          }
+          param {
+            type: LITERAL
+            literal {
+              type: V_SINT
+              v_signed_int: 2
+            }
+          }
+        }
+      }
+      param {
+        type: LITERAL
+        literal {
+          type: V_SINT
+          v_signed_int: 3
+        }
+      }
+    }
+  }
+  param {
+    type: LITERAL
+    literal {
+      type: V_SINT
+      v_signed_int: 4
+    }
+  }
+}
+```
 
 ##### Proxy ScreenShot
 
