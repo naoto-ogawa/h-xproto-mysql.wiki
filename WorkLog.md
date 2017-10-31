@@ -1,5 +1,7 @@
+#### 2017-10-31 (Tue)
 
-
+I have finally closed [the issue #7](https://github.com/naoto-ogawa/h-xproto-mysql/issues/7).
+I made hhe issue open about a week ago, but I came across the problem since when I started coding. Now my next challenge is to coding TLS connection.
 
 #### 2017-10-28 (Mon)
 
