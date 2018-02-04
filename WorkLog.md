@@ -1,3 +1,7 @@
+#### 2018-02-04 (Sun)
+
+Add the parser which understand criteria, projection, order. [See example](https://github.com/naoto-ogawa/h-xproto-mysql/blob/master/src/Example/Example13.hs) 
+
 #### 2017-10-31 (Tue)
 
 I have finally closed [the issue #7](https://github.com/naoto-ogawa/h-xproto-mysql/issues/7).
