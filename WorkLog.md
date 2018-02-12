@@ -1,3 +1,8 @@
+#### 2018-02-11 (Sun)
+
+Add an example of mapping from a resultset to a haskell record type. I think it's easier than by using template haskell.
+[See example](https://github.com/naoto-ogawa/h-xproto-mysql/blob/master/src/Example/Example14.hs) 
+
 #### 2018-02-04 (Sun)
 
 Add the parser which understand criteria, projection, order. [See example](https://github.com/naoto-ogawa/h-xproto-mysql/blob/master/src/Example/Example13.hs) 
